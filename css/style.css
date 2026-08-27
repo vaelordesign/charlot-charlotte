@@ -120,7 +120,7 @@ em{ font-style: italic; }
 
 .nav-mob{ display: none; flex-direction: column; background: var(--creme-2); border-bottom: 2px solid var(--corde); }
 .nav-mob.ouvert{ display: flex; }
-.nav-mob a{ padding: 14px 20px; text-decoration: none; font-weight: 500; border-top: 1px solid rgba(195,180,155,.5); }
+.nav-mob a{ padding: 14px 20px; text-decoration: none; font-weight: 600; border-top: 1px solid rgba(195,180,155,.5); }
 .nav-mob-tel{ color: var(--terre); font-weight: 600; }
 
 /* =========================================================================
@@ -148,7 +148,7 @@ em{ font-style: italic; }
 .panneau p{ color: var(--encre-doux); }
 .panneau .chapo{ color: var(--encre); }
 
-.guirlande{ width: 100%; max-width: 330px; height: auto; margin: 22px 0 24px; }
+.guirlande{ width: 100%; max-width: 320px; height: auto; margin: 18px 0 20px; }
 
 .actions{ display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .actions .btn{ width: 100%; }
@@ -199,9 +199,19 @@ em{ font-style: italic; }
 .avis-texte h2{ margin-top: 4px; }
 .avis-texte > p{ color: var(--encre-doux); max-width: 34rem; }
 .avis-liste{ --ecart: 14px; list-style: none; margin: 34px 0 0; padding: 0; }
-.papier-vide{ text-align: center; padding: 34px 20px 26px; border-style: dashed; border-color: #D6C8AF; background: rgba(255,252,245,.6); }
-.guillemet{ display: block; font-family: var(--titre); font-size: 3.2rem; line-height: .7; color: #D8C9AE; }
-.papier-vide .libelle{ margin-top: 16px; }
+/* Un papier vierge, pas un trou : le guillemet, trois lignes réglées qui
+   attendent l'écriture, puis l'étiquette. On ne met pas de faux avis. */
+.papier-vide{
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center; padding: 28px 20px 22px;
+  border-style: dashed; border-color: #D6C8AF; background: rgba(255,252,245,.6);
+}
+.guillemet{ display: block; font-family: var(--titre); font-size: 2.9rem; line-height: .66; color: #D8C9AE; order: 1; }
+.papier-vide::after{
+  content: ''; order: 2; width: 100%; max-width: 230px; height: 39px; margin: 16px 0 2px;
+  background: repeating-linear-gradient(to bottom, transparent 0 12px, #E4D8BF 12px 13px);
+}
+.papier-vide .libelle{ order: 3; margin-top: 12px; font-size: .86rem; font-style: italic; }
 
 .note{
   margin-top: 34px; padding: 22px 22px 24px;
@@ -291,7 +301,7 @@ em{ font-style: italic; }
   .panneau{
     min-height: calc(100svh - var(--h-entete));
     display: flex; flex-direction: column; justify-content: center;
-    padding: 96px clamp(34px, 4.6vw, 74px);
+    padding: 64px clamp(34px, 4.6vw, 74px);
   }
   .panneau + .panneau{ border-top: 2px solid var(--corde); }
 
