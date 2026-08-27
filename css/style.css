@@ -1,0 +1,354 @@
+/* =========================================================================
+   Garderie Charlot et Charlotte — démo Vaelor Design
+   Archétype A7 · SPLITSCREEN (image fixe à gauche, texte qui défile à droite)
+   Signature : LE FIL À DESSINS — une corde tendue et des pinces à linge de
+   bois qui accrochent chaque papier de la page (repères, avis, coordonnées).
+   Le nom est un duo : deux pinces tiennent le même papier dans la marque.
+
+   Écrit mobile-first : tout ce qui colle (position:sticky) n'existe qu'à
+   partir de 981 px. Sous cette largeur, empilement simple image / texte.
+   ========================================================================= */
+
+:root{
+  --creme:      #FAF4E9;
+  --creme-2:    #F2E9D9;
+  --papier:     #FFFCF5;
+  --encre:      #23303F;
+  --encre-doux: #4E5C6B;
+  --terre:      #A64D28;
+  --terre-vif:  #C4643C;
+  --sapin:      #3E6C6A;
+  --bois:       #D2A05A;
+  --corde:      #C3B49B;
+  --bord:       #E1D6C1;
+  --nuit:       #1E2A38;
+  --nuit-2:     #16202B;
+
+  --titre: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --sans:  'Spectral', Georgia, 'Times New Roman', serif;
+  --h-entete: 74px;
+}
+
+*, *::before, *::after{ box-sizing: border-box; }
+
+html{ scroll-behavior: smooth; }
+
+body{
+  margin: 0;
+  background: var(--creme);
+  color: var(--encre);
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg{ max-width: 100%; display: block; }
+a{ color: inherit; }
+h1, h2, h3{ font-family: var(--titre); font-weight: 400; line-height: 1.06; margin: 0 0 18px; letter-spacing: -0.005em; }
+h1{ font-size: clamp(2.7rem, 11vw, 4.4rem); }
+h2{ font-size: clamp(1.85rem, 6.4vw, 2.85rem); }
+h3{ font-size: 1.3rem; line-height: 1.2; }
+p{ margin: 0 0 16px; }
+em{ font-style: italic; }
+
+.conteneur{ width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: 20px; }
+
+.saut{ position: absolute; left: -9999px; top: 0; z-index: 3000; background: var(--terre); color: #FFF9F0; padding: 12px 18px; font-weight: 600; text-decoration: none; }
+.saut:focus{ left: 10px; top: 10px; }
+
+.sprite{ position: absolute; width: 0; height: 0; overflow: hidden; }
+
+:focus-visible{ outline: 3px solid var(--terre-vif); outline-offset: 3px; }
+
+/* ---------- Étiquettes et titres de section ---------- */
+.etiquette{
+  font-weight: 600; font-size: .78rem; text-transform: uppercase;
+  letter-spacing: .17em; color: var(--terre); margin: 0 0 14px;
+}
+.etiquette-clair{ color: var(--bois); }
+.etiquette-c, .titre-c{ text-align: center; }
+.titre-c{ margin-bottom: 6px; }
+
+/* ---------- Boutons ---------- */
+.btn{
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  padding: 15px 26px; border-radius: 2px;
+  font-family: var(--sans); font-weight: 600; font-size: 1rem; line-height: 1.3;
+  text-decoration: none; text-align: center; white-space: normal;
+  border: 1.5px solid transparent; cursor: pointer;
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.btn:active{ transform: scale(.98); }
+.btn-1{ background: var(--terre); color: #FFF9F0; box-shadow: 0 14px 26px -16px rgba(166,77,40,.95); }
+.btn-1:hover{ background: #8E4021; }
+.btn-2{ background: transparent; color: var(--encre); border-color: #CDC0A8; }
+.btn-2:hover{ background: #EDE2CE; }
+.btn-3{ background: transparent; color: var(--creme); border-color: rgba(250,244,233,.42); }
+.btn-3:hover{ background: rgba(250,244,233,.10); }
+
+/* ---------- En-tête ---------- */
+.entete{ background: var(--creme); border-bottom: 2px solid var(--corde); }
+.entete-in{
+  max-width: 1240px; margin-inline: auto; padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+}
+.marque{ display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+.marque-mark{ width: 44px; height: 34px; flex-shrink: 0; }
+.marque-nom{ font-family: var(--titre); font-size: 1.12rem; line-height: 1.1; letter-spacing: -.01em; }
+.marque-nom em{ color: var(--terre); }
+.nav{ display: none; }
+.entete-act{ display: flex; align-items: center; gap: 10px; }
+
+.btn-tel{
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--terre); color: #FFF9F0; padding: 10px 13px; border-radius: 2px;
+  text-decoration: none; font-weight: 600; font-size: .92rem; white-space: nowrap;
+}
+.btn-tel:hover{ background: #8E4021; }
+.btn-tel span{ display: none; }
+
+.btn-menu{
+  display: flex; flex-direction: column; justify-content: center; gap: 5px;
+  width: 42px; height: 42px; flex-shrink: 0;
+  background: transparent; border: 1.5px solid #CDC0A8; border-radius: 2px; cursor: pointer;
+}
+.btn-menu span{ display: block; width: 20px; height: 2px; margin-inline: auto; background: var(--encre); transition: transform .22s ease, opacity .22s ease; }
+.btn-menu[aria-expanded="true"] span:nth-child(1){ transform: translateY(7px) rotate(45deg); }
+.btn-menu[aria-expanded="true"] span:nth-child(2){ opacity: 0; }
+.btn-menu[aria-expanded="true"] span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
+
+.nav-mob{ display: none; flex-direction: column; background: var(--creme-2); border-bottom: 2px solid var(--corde); }
+.nav-mob.ouvert{ display: flex; }
+.nav-mob a{ padding: 14px 20px; text-decoration: none; font-weight: 500; border-top: 1px solid rgba(195,180,155,.5); }
+.nav-mob-tel{ color: var(--terre); font-weight: 600; }
+
+/* =========================================================================
+   A7 · SPLITSCREEN
+   Mobile (défaut) : `display:contents` fait des images et des panneaux des
+   frères directs de .split ; `order` les intercale image / texte / image…
+   Aucune position collante ici — c'est le piège de cet archétype.
+   ========================================================================= */
+.split{ display: flex; flex-direction: column; }
+.split-media, .split-texte{ display: contents; }
+.media{ width: 100%; height: auto; }
+.media-voile{ display: none; }
+
+.media-1{ order: 1; }
+.panneau-1{ order: 2; }
+.media-2{ order: 3; }
+.panneau-2{ order: 4; }
+.media-3{ order: 5; }
+.panneau-3{ order: 6; }
+
+.panneau{ padding: 46px 20px 54px; }
+.panneau > *{ max-width: 36rem; }
+.panneau h1 em{ color: var(--terre); font-size: .82em; }
+.chapo{ font-size: 1.18rem; color: var(--encre-doux); margin-bottom: 4px; }
+.panneau p{ color: var(--encre-doux); }
+.panneau .chapo{ color: var(--encre); }
+
+.guirlande{ width: 100%; max-width: 330px; height: auto; margin: 22px 0 24px; }
+
+.actions{ display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.actions .btn{ width: 100%; }
+
+/* =========================================================================
+   LE FIL — la corde, la pince, le papier
+   ========================================================================= */
+.papier{
+  position: relative;
+  background: var(--papier);
+  border: 1px solid var(--bord);
+  border-radius: 3px;
+  padding: 30px 18px 22px;
+  margin-top: 22px;
+  box-shadow: 0 12px 26px -18px rgba(35,48,63,.55);
+}
+/* La corde : elle dépasse de chaque côté d'une demi-gouttière, si bien que
+   les segments de deux papiers voisins se rejoignent en un fil continu. */
+.papier::before{
+  content: '';
+  position: absolute; top: 0;
+  left: calc(var(--ecart, 14px) / -2 - 1px);
+  right: calc(var(--ecart, 14px) / -2 - 1px);
+  height: 2px; background: var(--corde); border-radius: 2px;
+}
+.pince{
+  position: absolute; top: -15px; left: 50%; margin-left: -10px;
+  width: 20px; height: 35px; color: var(--bois);
+}
+
+.fil{ background: var(--creme-2); padding: 62px 0 70px; border-top: 1px solid var(--bord); }
+.fil-liste{
+  --ecart: 14px;
+  list-style: none; margin: 40px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 28px var(--ecart);
+}
+.fil-liste .papier{ text-align: center; padding: 30px 12px 24px; }
+.nombre{
+  display: block; font-family: var(--titre); font-size: 3rem; line-height: 1;
+  color: var(--sapin); font-variant-numeric: tabular-nums;
+}
+.nombre-mot{ font-size: 1.7rem; line-height: 1.14; }
+.nombre-mot .fleche{ color: var(--terre); font-style: italic; }
+.libelle{ display: block; margin-top: 10px; font-size: .92rem; color: var(--encre-doux); }
+
+/* ---------- Les avis ---------- */
+.avis{ padding: 62px 0 70px; }
+.avis-texte h2{ margin-top: 4px; }
+.avis-texte > p{ color: var(--encre-doux); max-width: 34rem; }
+.avis-liste{ --ecart: 14px; list-style: none; margin: 34px 0 0; padding: 0; }
+.papier-vide{ text-align: center; padding: 34px 20px 26px; border-style: dashed; border-color: #D6C8AF; background: rgba(255,252,245,.6); }
+.guillemet{ display: block; font-family: var(--titre); font-size: 3.2rem; line-height: .7; color: #D8C9AE; }
+.papier-vide .libelle{ margin-top: 16px; }
+
+.note{
+  margin-top: 34px; padding: 22px 22px 24px;
+  background: var(--creme-2); border-left: 3px solid var(--bois); border-radius: 2px;
+}
+.note p{ font-size: .96rem; color: var(--encre-doux); }
+.note strong{ color: var(--encre); }
+.note .btn{ margin-top: 4px; }
+.mini{ margin: 14px 0 0 !important; font-size: .84rem; color: var(--encre-doux); }
+
+/* ---------- Contact ---------- */
+.contact{ background: var(--nuit); color: var(--creme); padding: 66px 0 58px; }
+.contact h2{ color: var(--creme); }
+.contact-texte > p{ color: #C3CEDA; max-width: 32rem; }
+.tel-gros{
+  display: inline-flex; align-items: center; gap: 12px; margin: 12px 0 4px;
+  font-family: var(--titre); font-size: clamp(1.9rem, 8vw, 2.5rem); line-height: 1.1;
+  color: var(--bois); text-decoration: none;
+}
+.tel-gros:hover{ color: #E7BC7C; }
+.contact .papier{ color: var(--encre); }
+.contact .papier::before{ background: #5E6B77; }
+.papier-fiche{ padding: 34px 24px 26px; }
+.papier-fiche h3{ font-size: 1.25rem; margin-bottom: 16px; }
+.papier-fiche dl{ margin: 0; }
+.papier-fiche dt{
+  font-size: .74rem; text-transform: uppercase; letter-spacing: .15em;
+  font-weight: 600; color: var(--terre); margin-top: 14px;
+}
+.papier-fiche dd{ margin: 2px 0 0; color: var(--encre-doux); }
+.papier-fiche dd a{ font-weight: 600; color: var(--encre); text-decoration: none; border-bottom: 1.5px solid var(--bois); }
+.honnete{
+  max-width: 62ch; margin: 44px auto 0; padding-inline: 20px;
+  font-size: .88rem; line-height: 1.7; color: #9FAEBB; text-align: center;
+}
+.honnete strong{ color: var(--creme); }
+
+/* ---------- Pied ---------- */
+.pied{ background: var(--nuit-2); color: var(--creme); padding: 40px 0 34px; border-top: 2px solid #3A4756; }
+.pied-in{ display: flex; flex-wrap: wrap; gap: 26px; justify-content: space-between; }
+.pied-marque .marque-nom{ display: block; margin-top: 8px; font-size: 1.2rem; }
+.pied-marque p{ margin: 4px 0 0; font-size: .9rem; color: #9FAEBB; }
+.pied-coord p{ margin: 0 0 6px; font-size: .9rem; color: #9FAEBB; }
+.pied-coord a{ color: var(--bois); font-weight: 600; text-decoration: none; }
+.pied-vaelor{ margin-top: 12px !important; font-size: .84rem !important; }
+
+/* =========================================================================
+   ≥ 700 px — le fil des repères passe sur quatre pinces
+   ========================================================================= */
+@media (min-width: 700px){
+  .fil-liste{ --ecart: 26px; grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .actions .btn{ width: auto; }
+  .avis-liste{ --ecart: 22px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 22px var(--ecart); }
+  .panneau{ padding: 60px 30px 68px; }
+}
+
+/* =========================================================================
+   ≥ 981 px — ET SEULEMENT LÀ : l'écran se coupe en deux et l'image colle
+   ========================================================================= */
+@media (min-width: 981px){
+  .entete{ position: sticky; top: 0; z-index: 600; }
+  .entete-in{ height: var(--h-entete); padding-block: 0; }
+  .nav{ display: flex; gap: 26px; font-size: .96rem; }
+  .nav a{ text-decoration: none; padding-bottom: 3px; border-bottom: 2px solid transparent; }
+  .nav a:hover{ border-bottom-color: var(--bois); }
+  .btn-tel span{ display: inline; }
+  .btn-tel{ padding: 11px 18px; }
+  .btn-menu{ display: none; }
+  .nav-mob{ display: none !important; }
+
+  .split{ display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: start; }
+  .split-media{
+    display: block; position: sticky; top: var(--h-entete);
+    height: calc(100svh - var(--h-entete)); overflow: hidden; background: var(--creme-2);
+  }
+  .split-texte{ display: block; }
+  .media{
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0; transition: opacity .9s ease;
+  }
+  .media.est-actif{ opacity: 1; }
+  .media-voile{
+    display: block; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(30,42,56,.10), rgba(30,42,56,0) 42%, rgba(250,244,233,.30));
+  }
+
+  .panneau{
+    min-height: calc(100svh - var(--h-entete));
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 96px clamp(34px, 4.6vw, 74px);
+  }
+  .panneau + .panneau{ border-top: 2px solid var(--corde); }
+
+  .fil{ padding: 84px 0 92px; }
+  .avis{ padding: 84px 0 92px; }
+  .avis-grille{ display: grid; grid-template-columns: 1fr .92fr; gap: 56px; align-items: start; }
+  .avis-liste{ display: block; margin-top: 6px; }
+  .avis-liste .papier{ margin-top: 26px; }
+
+  .contact{ padding: 92px 0 70px; }
+  .contact-grille{ display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+
+  /* Les papiers pendent au fil : chacun penche un peu, et se redresse
+     quand on le survole. Rotation seulement ici — jamais sur téléphone,
+     où elle élargirait la page. Aucune perspective : 27 px de débordement
+     mesurés sur une autre démo. */
+  .papier{ transform-origin: top center; transition: transform .4s cubic-bezier(.2,.9,.3,1), box-shadow .4s ease; }
+  .fil-liste .papier:nth-child(odd){ transform: rotate(-1.1deg); }
+  .fil-liste .papier:nth-child(even){ transform: rotate(.9deg); }
+  .avis-liste .papier:nth-child(odd){ transform: rotate(.8deg); }
+  .avis-liste .papier:nth-child(even){ transform: rotate(-1deg); }
+  .papier-fiche{ transform: rotate(-.7deg); }
+  .papier:hover{ transform: rotate(0deg); box-shadow: 0 20px 40px -20px rgba(35,48,63,.5); }
+}
+
+@media (min-width: 1400px){
+  .panneau > *{ max-width: 38rem; }
+}
+
+/* =========================================================================
+   Animations — toutes coupées si le visiteur demande moins de mouvement
+   ========================================================================= */
+@media (prefers-reduced-motion: no-preference){
+  @keyframes ken{ from{ transform: scale(1.04); } to{ transform: scale(1.12); } }
+  @media (min-width: 981px){
+    .media.est-actif{ animation: ken 30s ease-in-out infinite alternate; will-change: transform; }
+  }
+  @keyframes monte{ from{ opacity: 0; transform: translateY(18px); } to{ opacity: 1; transform: none; } }
+  .btn{ position: relative; overflow: hidden; }
+  .btn::after{
+    content: ''; position: absolute; top: 0; bottom: 0; left: -70%; width: 45%;
+    transform: skewX(-18deg); pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.30), transparent);
+    transition: left .6s ease;
+  }
+  .btn:hover::after{ left: 130%; }
+  .btn-2:hover, .btn-3:hover{ transform: translateY(-2px); }
+  .btn-1:hover{ transform: translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  *, *::before, *::after{
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+  /* Le fondu croisé disparaît, mais l'image du moment reste bien visible. */
+  .media{ transition: none !important; }
+}
